@@ -1,0 +1,6 @@
+{
+  "name": "Tado Wall Thermostat Card",
+  "filename": "tado-wall-thermostat-card.js",
+  "render_readme": true,
+  "homeassistant": "2024.1.0"
+}
