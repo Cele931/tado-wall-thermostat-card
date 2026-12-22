@@ -4,7 +4,14 @@
  */
 
 const CARD_VERSION = "1.0.0";
-
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 const BIG_DIGITS = {
   "0": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
   "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
@@ -317,7 +324,7 @@ class TadoWallThermostatCard extends HTMLElement {
         :host {
           display: block;
           width: 100%;
-          max-width: ${maxWidth};
+          ${Number(maxWidth) > 0 ? `${Number(maxWidth)}px` : "none"}
           margin: 0 auto;
         }
         .card {
@@ -473,7 +480,7 @@ class TadoWallThermostatCard extends HTMLElement {
 
       <div class="card">
         <div class="top">
-          <span class="room-name">${roomName}</span>
+          <span class="room-name">${escapeHtml(roomName)}</span>
           ${badgeHtml}
         </div>
 
@@ -481,7 +488,7 @@ class TadoWallThermostatCard extends HTMLElement {
           ${this._buildMatrixSvg(stateObj)}
         </button>
 
-        <div class="logo">${brandLabel}</div>
+        <div class="logo">${escapeHtml(brandLabel)}</div>
 
         <button class="arrow-btn arrow-down" id="downBtn" aria-label="Temperatur verringern">
           <svg viewBox="0 0 32 22" class="arrow-svg">
