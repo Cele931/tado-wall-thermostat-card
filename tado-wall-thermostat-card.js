@@ -3,7 +3,8 @@
  * Standalone Web Component – no external dependencies or helpers required.
  */
 
-const CARD_VERSION = "1.0.0";
+const CARD_VERSION = "1.0.3";
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -12,6 +13,12 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
+function normalizeMaxWidth(value) {
+  const num = parseFloat(String(value ?? ""));
+  return Number.isFinite(num) && num > 0 ? `${num}px` : "none";
+}
+
 const BIG_DIGITS = {
   "0": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
   "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
@@ -297,7 +304,7 @@ class TadoWallThermostatCard extends HTMLElement {
     const roomName =
       this._config.name || stateObj?.attributes?.friendly_name || this._config.entity;
     const brandLabel = this._config.brand_label ?? "tado°";
-    const maxWidth = this._config.max_width || "265px";
+    const maxWidth = normalizeMaxWidth(this._config.max_width || "265px");
     const step = Number(this._config.step) || 0.5;
 
     const edit = this._editMode;
@@ -324,7 +331,7 @@ class TadoWallThermostatCard extends HTMLElement {
         :host {
           display: block;
           width: 100%;
-          ${Number(maxWidth) > 0 ? `${Number(maxWidth)}px` : "none"}
+          max-width: ${maxWidth};
           margin: 0 auto;
         }
         .card {
